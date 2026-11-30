@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peer Study Partner Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Peer Study Partner Finder</h1>
+    <nav>
+      <button onclick="showSection('find')">Find Partners</button>
+      <button onclick="showSection('requests')">Requests (<span id="req-count">2</span>)</button>
+      <button onclick="showSection('chat')">Messages</button>
+      <button onclick="showSection('profile')">My Profile & Privacy</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. FIND PARTNERS & FILTERS -->
+    <section id="find" class="active">
+      <h2>Find Compatible Study Partners</h2>
+      <div class="filters">
+        <select id="filter-subject" onchange="renderPartners()">
+          <option value="All">All Subjects</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Design Thinking">Design Thinking</option>
+          <option value="Python">Python</option>
+          <option value="HTML">HTML</option>
+          <option value="Orientation of computing">Orientation of computing</option>
+        </select>
+
+        <select id="filter-time" onchange="renderPartners()">
+          <option value="All">All Availability</option>
+          <option value="Morning">Morning (8 AM - 12 PM)</option>
+          <option value="Evening">Evening (5 PM - 9 PM)</option>
+          <option value="Night">Late Night (9 PM - 12 AM)</option>
+        </select>
+
+        <select id="filter-style" onchange="renderPartners()">
+          <option value="All">All Study Styles</option>
+          <option value="Silent Co-working">Silent Co-working</option>
+          <option value="Group Discussion">Group Discussion</option>
+          <option value="Doubt Solving">Doubt Solving</option>
+        </select>
+      </div>
+
+      <div id="partner-list" class="grid"></div>
+    </section>
+
+    <!-- 2. PARTNER REQUESTS -->
+    <section id="requests">
+      <h2>Incoming Study Requests</h2>
+      <div id="request-list" class="grid"></div>
+    </section>
+
+    <!-- 3. MESSAGING -->
+    <section id="chat">
+      <h2>Study Partner Chat</h2>
+      <div class="chat-container">
+        <div class="chat-users" id="chat-users"></div>
+        <div class="chat-box">
+          <h3 id="chat-header">Select a partner to message</h3>
+          <div id="chat-messages" class="messages"></div>
+          <div class="chat-input">
+            <input type="text" id="msg-input" placeholder="Type a message..." disabled>
+            <button id="send-btn" onclick="sendMessage()" disabled>Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROFILE & PRIVACY CONTROLS -->
+    <section id="profile">
+      <h2>My Profile & Privacy Controls</h2>
+      <form onsubmit="saveProfile(event)" class="profile-form">
+        <label>Full Name:</label>
+        <input type="text" id="my-name" value="Amit" required>
+
+        <label>Primary Subject / Skill:</label>
+        <select id="my-subject">
+         <option value="All">All Subjects</option>
+  <option value="Mathematics">Mathematics</option>
+  <option value="Design Thinking">Design Thinking</option>
+  <option value="Python">Python</option>
+  <option value="HTML">HTML</option>
+  <option value="Orientation of computing">Orientation of computing</option> 
+        </select>
+
+        <label>Availability:</label>
+        <select id="my-time">
+          <option value="Evening">Evening (5 PM - 9 PM)</option>
+          <option value="Morning">Morning (8 AM - 12 PM)</option>
+          <option value="Night">Late Night (9 PM - 12 AM)</option>
+        </select>
+
+        <label>Study Preference:</label>
+        <select id="my-style">
+          <option value="Doubt Solving">Doubt Solving</option>
+          <option value="Silent Co-working">Silent Co-working</option>
+          <option value="Group Discussion">Group Discussion</option>
+        </select>
+
+        <div class="privacy-box">
+          <input type="checkbox" id="privacy-toggle" checked>
+          <label for="privacy-toggle">Show my profile in public search (Privacy Control)</label>
+        </div>
+
+        <button type="submit">Save Profile</button>
+      </form>
+      <p id="profile-status"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
